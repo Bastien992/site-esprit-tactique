@@ -1,0 +1,122 @@
+/* Couleurs et polices de l'appli (src/theme/tokens.ts). */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/polices/inter-400.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/polices/inter-600.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(/polices/inter-800.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 800; font-style: italic; font-display: swap; src: url(/polices/barlow-800i.woff2) format('woff2'); }
+
+:root {
+  --fond: #06110a;
+  --surface: #0e1c13;
+  --bordure: #2a3d30;
+  --texte: #f4f7f2;
+  --doux: #c9d2cc;
+  --neon: #8ef03a;
+  --marge: clamp(20px, 5vw, 64px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--fond); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--texte); font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--neon); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; border-radius: 6px; }
+p { margin: 0; }
+
+h1, h2, .marque, .bouton { font-family: Barlow, 'Arial Narrow', sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; }
+h1, h2 { margin: 0; line-height: 0.98; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 9.5vw, 6.75rem); }
+h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+b { font-weight: inherit; color: var(--neon); }
+
+/* Avant ou après la sortie : une seule des deux versions s'affiche (reglages.js). */
+.apres, .apres.boutiques { display: none; }
+.disponible .avant { display: none; }
+.disponible .apres { display: block; }
+.disponible .apres.boutiques { display: flex; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 34px;
+  border-radius: 999px; background: linear-gradient(#bdf94f, #7edc2c); color: var(--fond);
+  font-size: 1.375rem; line-height: 1.1; text-align: center; text-decoration: none; box-shadow: 0 0 28px rgba(126, 220, 44, 0.4);
+}
+.bouton:hover { background: linear-gradient(#cdff6a, #8ef03a); }
+.boutiques { display: flex; flex-wrap: wrap; gap: 14px; }
+.boutiques img { height: 56px; width: auto; }
+.note { margin-top: 14px; color: var(--doux); font-size: 0.9375rem; }
+
+.entete { position: absolute; z-index: 2; inset: 0 0 auto; padding: 20px var(--marge); max-width: 1320px; margin-inline: auto; }
+.marque { display: inline-flex; align-items: center; gap: 10px; font-size: 1.375rem; line-height: 0.92; color: var(--texte); text-decoration: none; }
+
+/* Ouverture : le stade de la fiche, et l'exercice posé dessus. */
+.ouverture { position: relative; padding: 104px var(--marge) 72px; display: grid; gap: 48px; }
+.ouverture::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: min(100%, 760px);
+  background: linear-gradient(rgba(6, 17, 10, 0.5), rgba(6, 17, 10, 0.72) 45%, var(--fond)), url(/images/stade.webp) center top / cover;
+}
+.accroche { max-width: 40rem; }
+.chapeau { margin: 22px 0 30px; max-width: 33rem; font-size: 1.125rem; }
+.telephone { width: min(100%, 330px); margin-inline: auto; filter: drop-shadow(0 0 34px rgba(126, 220, 44, 0.22)); }
+
+.volet { max-width: 1320px; margin-inline: auto; padding: 56px var(--marge); display: grid; gap: 32px; align-items: center; }
+.volet p, .fin p { margin-top: 18px; max-width: 34rem; color: var(--doux); }
+.volet > div { order: -1; }
+
+.postes { list-style: none; margin: 26px 0 0; padding: 0; max-width: 34rem; columns: 2; column-gap: 28px; font-weight: 600; }
+.postes li { break-inside: avoid; padding: 11px 0; border-bottom: 1px solid var(--bordure); }
+
+/* Fin de page : le rond central. */
+.fin { position: relative; overflow: hidden; margin-top: 56px; padding: 88px var(--marge); background: #0f2a17; border-block: 2px solid rgba(244, 247, 242, 0.28); }
+.fin::before {
+  content: ''; position: absolute; width: 520px; aspect-ratio: 1; right: -430px; top: 50%; translate: 0 -50%;
+  border: 2px solid rgba(244, 247, 242, 0.2); border-radius: 50%;
+}
+.fin > div { position: relative; max-width: 1192px; margin-inline: auto; }
+.fin .avant, .fin .apres { margin-top: 32px; }
+
+.pied { max-width: 1320px; margin-inline: auto; padding: 48px var(--marge) 56px; color: var(--doux); font-size: 0.9375rem; }
+.contact { font-size: 1.0625rem; }
+.pied nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 14px 0 8px; }
+.pied nav a, .pied summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--texte); }
+.pied summary { cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; list-style: none; }
+.pied summary::-webkit-details-marker { display: none; }
+.pied details p { margin: 8px 0; max-width: 46rem; }
+.marques { margin-top: 20px; font-size: 0.8125rem; max-width: 46rem; }
+
+@media (min-width: 860px) {
+  .ouverture { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 64px; max-width: 1320px; margin-inline: auto; padding-block: 112px 72px; }
+  .ouverture::before { left: 50%; width: 100vw; translate: -50% 0; height: 100%; background-position: center, center 22%; }
+  .chapeau { font-size: 1.25rem; }
+  .telephone { width: 340px; }
+  .volet { grid-template-columns: auto minmax(0, 1fr); gap: clamp(48px, 9vw, 128px); padding-block: 72px; }
+  .volet > div { order: 0; }
+  .volet.inverse { grid-template-columns: minmax(0, 1fr) auto; }
+  .volet.inverse > div { order: -1; }
+  .fin::before { width: 640px; right: -120px; }
+}
+
+/* Pages légales. */
+.texte { max-width: 46rem; margin-inline: auto; padding: 116px var(--marge) 40px; }
+.texte h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); }
+.texte h2, .texte h3 { font: 800 1.375rem/1.3 Inter, system-ui, sans-serif; text-transform: none; margin: 2.4em 0 0; }
+.texte h3 { font-size: 1.0625rem; margin-top: 1.8em; color: var(--neon); }
+.texte p, .texte ul { margin: 0.9em 0 0; color: var(--doux); overflow-wrap: break-word; }
+.texte ul { padding-left: 1.2em; }
+.texte li + li, .texte li ul { margin-top: 0.4em; }
+.texte strong { font-weight: 600; color: var(--texte); }
+.texte table { width: 100%; margin-top: 1.4em; border-collapse: collapse; font-size: 0.9375rem; color: var(--doux); }
+.texte th, .texte td { padding: 12px 12px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bordure); }
+.texte th { color: var(--texte); font-weight: 600; }
+@media (max-width: 640px) {
+  .texte thead { position: absolute; clip-path: inset(50%); }
+  .texte tr, .texte td { display: block; }
+  .texte tr { padding: 14px 0; border-bottom: 1px solid var(--bordure); }
+  .texte td { padding: 0 0 6px; border: 0; }
+  .texte td::before { content: attr(data-titre) ' : '; color: var(--texte); font-weight: 600; }
+}
+
+/* Pages d'une phrase : /app et page introuvable. */
+.passage main { min-height: 100svh; padding: 32px var(--marge); display: grid; gap: 20px; place-content: center; justify-items: center; text-align: center; }
+.passage h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); }
+.passage .boutiques { justify-content: center; }
