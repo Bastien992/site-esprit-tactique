@@ -11,6 +11,11 @@ window.REGLAGES = {
   // Où le trouver : site/MISE-EN-LIGNE.md, partie 5.
   jetonApple: '',
 
+  // Compteur de visites (compteur.js) : clé publique du projet PostHog, faite pour
+  // être lue par tous ; elle permet d'envoyer un événement, pas de lire les chiffres.
+  // Vide : le compteur est coupé, rien n'est envoyé.
+  cleMesure: 'phc_wGEc9qBXhpZSmFQ8FDtDngksEbjGXmyJYELwfbYNDiex',
+
   // Ne changent pas.
   listeAttente: 'https://attente.esprittactique.fr',
   googlePlay: 'fr.esprittactique.app',

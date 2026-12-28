@@ -9,7 +9,13 @@
 <link rel="icon" href="/images/icone-48.png">
 <script src="/reglages.js"></script>
 <script src="/liens.js"></script>
-<script>location.replace(LIENS.destination(navigator, location.search));</script>
+<script src="/compteur.js"></script>
+<script>
+  const suite = LIENS.destination(navigator, location.search);
+  // Même si le compteur manque, on part vers l'appli.
+  if (window.COMPTEUR) COMPTEUR.depart(suite);
+  location.replace(suite);
+</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="passage">

@@ -1,5 +1,5 @@
 // Liens vers les boutiques et nom de campagne. Rien n'est enregistré sur le
-// téléphone du visiteur, rien n'est envoyé ailleurs qu'à la boutique choisie.
+// téléphone du visiteur. Les visites sont comptées à part, par compteur.js.
 (function () {
   const r = window.REGLAGES;
 
@@ -53,7 +53,7 @@
     return '/' + recherche;
   }
 
-  window.LIENS = { destination: destination };
+  window.LIENS = { destination: destination, campagne: campagne, telephone: telephone };
 
   if (r.appliDisponible) document.documentElement.classList.add('disponible');
 
